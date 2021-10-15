@@ -19,12 +19,7 @@ namespace Business.ValidationRules.FluentValidation
 
             RuleFor(u => u.Email).NotEmpty();
             RuleFor(u => u.Email).NotNull();
-            RuleFor(u => u.Email).Must(isEmail).WithMessage("Invalid e-mail address format.");
-        }
-
-        private bool isEmail(string arg)
-        {
-            return (arg.Contains("@") && arg.Contains(".com"));
+            RuleFor(u => u.Email).EmailAddress();
         }
     }
 }
